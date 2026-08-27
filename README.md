@@ -1,22 +1,22 @@
 # Librari Backend
 
-Backend API për platformën dixhitale **Librari**, ndërtuar me Django, Django REST Framework dhe JWT.
+Backend API per la piattaforma digitale **Librari**, sviluppato con Django, Django REST Framework e JWT.
 
-## Çfarë përmban faza e parë
+## Contenuti della prima fase
 
-- regjistrim përdoruesi;
-- hyrje me JWT dhe rifreskim token-i;
-- katalog librash, autorësh dhe kategorish;
-- kërkim sipas titullit ose autorit;
-- filtrim sipas kategorisë;
-- biblioteka personale;
-- progresi i leximit;
-- shënime dhe bookmarks;
-- menaxhim i katalogut nga Django Admin.
+- registrazione degli utenti;
+- accesso con JWT e rinnovo del token;
+- catalogo di libri, autori e categorie;
+- ricerca per titolo o autore;
+- filtro per categoria;
+- biblioteca personale;
+- progresso di lettura;
+- note e segnalibri;
+- gestione del catalogo tramite Django Admin.
 
-## Nisja në Windows / VS Code
+## Avvio su Windows / VS Code
 
-Hape terminalin brenda dosjes së projektit:
+Apri un terminale nella cartella del progetto:
 
 ```powershell
 py -m venv venv
@@ -32,10 +32,10 @@ Admin: `http://127.0.0.1:8000/admin/`
 
 API: `http://127.0.0.1:8000/api/books/`
 
-## Frontend-i lokal
+## Frontend locale
 
-Frontend-i i parë ndodhet te dosja `frontend/` dhe përdor API-n Django.
-Në një terminal tjetër, nga dosja e projektit, nise me:
+Il frontend iniziale si trova nella cartella `frontend/` e utilizza l'API Django.
+In un altro terminale, dalla cartella del progetto, avvialo con:
 
 ```powershell
 py -m http.server 3000 --directory frontend
@@ -43,34 +43,35 @@ py -m http.server 3000 --directory frontend
 
 Frontend: `http://127.0.0.1:3000/`
 
-Për të mbushur katalogun me të dhëna demo:
+Per popolare il catalogo con dati demo:
 
 ```powershell
 py manage.py seed_demo
 ```
 
-## Endpoint-et kryesore
+## Endpoint principali
 
-| Metoda | Endpoint | Përdorimi |
+| Metodo | Endpoint | Utilizzo |
 |---|---|---|
-| POST | `/api/auth/register/` | Regjistrimi |
-| POST | `/api/auth/token/` | Login dhe token JWT |
-| POST | `/api/auth/token/refresh/` | Rifreskimi i token-it |
-| GET | `/api/books/` | Katalogu publik |
-| GET | `/api/books/?search=...` | Kërkimi |
-| GET | `/api/books/?category=roman` | Filtrimi |
-| GET | `/api/books/?language=sq` | Filtrimi sipas gjuhës |
-| GET | `/api/books/?format=ebook` | Filtrimi sipas formatit |
-| GET | `/api/books/?featured=true` | Librat e veçuar |
-| GET/POST | `/api/my-library/` | Librat e përdoruesit |
-| GET/POST | `/api/progress/` | Progresi |
-| GET/POST | `/api/bookmarks/` | Faqeruajtëset |
-| GET/POST | `/api/notes/` | Shënimet |
+| POST | `/api/auth/register/` | Registrazione |
+| POST | `/api/auth/token/` | Accesso e token JWT |
+| POST | `/api/auth/token/refresh/` | Rinnovo del token |
+| POST | `/api/auth/logout/` | Chiusura della sessione |
+| GET | `/api/books/` | Catalogo pubblico |
+| GET | `/api/books/?search=...` | Ricerca |
+| GET | `/api/books/?category=roman` | Filtro |
+| GET | `/api/books/?language=sq` | Filtro per lingua |
+| GET | `/api/books/?format=ebook` | Filtro per formato |
+| GET | `/api/books/?featured=true` | Libri in evidenza |
+| GET/POST/DELETE | `/api/my-library/` | Libri dell'utente |
+| GET/POST | `/api/progress/` | Progresso |
+| GET/POST | `/api/bookmarks/` | Segnalibri |
+| GET/POST | `/api/notes/` | Note |
 
-## Shënim
+## Nota
 
-SQLite përdoret vetëm për zhvillimin e parë. Para publikimit, databaza do të kalojë në PostgreSQL dhe skedarët e librave në object storage. Mos publiko libra me copyright pa licencën përkatëse.
+SQLite viene utilizzato solo per lo sviluppo iniziale. Prima della pubblicazione, il database dovrà passare a PostgreSQL e i file dei libri all'object storage. Non pubblicare libri protetti da copyright senza la relativa licenza.
 
-Për production vendos `DJANGO_ENV=production`, një `DJANGO_SECRET_KEY` të fortë dhe hostet reale në `DJANGO_ALLOWED_HOSTS`.
+In produzione imposta `DJANGO_ENV=production`, un `DJANGO_SECRET_KEY` robusto e gli host reali in `DJANGO_ALLOWED_HOSTS`.
 
-Për PostgreSQL plotëso vlerat `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` dhe `POSTGRES_PORT` në `.env`, pastaj vendos `DATABASE_ENGINE=postgresql`. Cover-at kufizohen në 5 MB, ndërsa ebook/audio në 100 MB; në production rekomandohet object storage dhe skanim antivirus.
+Per PostgreSQL compila `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` e `POSTGRES_PORT` nel file `.env`, quindi imposta `DATABASE_ENGINE=postgresql`. Le copertine sono limitate a 5 MB, mentre i file e-book/audio a 100 MB; in produzione sono consigliati object storage e scansione antivirus.

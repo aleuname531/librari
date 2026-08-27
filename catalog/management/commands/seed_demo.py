@@ -3,7 +3,7 @@ from catalog.models import Author, Book, Category
 
 
 class Command(BaseCommand):
-    help = "Krijon autorë, kategori dhe libra demo për zhvillim lokal."
+    help = "Crea autori, categorie e libri demo per lo sviluppo locale."
 
     def handle(self, *args, **options):
         categories = {
@@ -12,21 +12,21 @@ class Command(BaseCommand):
                 defaults={"name": name},
             )[0]
             for slug, name in {
-                "roman": "Roman",
-                "klasik": "Klasik",
-                "zhvillim": "Zhvillim personal",
-                "shkence": "Shkencë",
-                "femije": "Për fëmijë",
+                "roman": "Romanzo",
+                "klasik": "Classici",
+                "zhvillim": "Crescita personale",
+                "shkence": "Scienza",
+                "femije": "Per bambini",
             }.items()
         }
 
         authors = {
             key: Author.objects.get_or_create(name=name, defaults={"biography": biography})[0]
             for key, name, biography in [
-                ("antoine", "Antoine de Saint-Exupéry", "Shkrimtar dhe aviator francez."),
-                ("virginia", "Virginia Woolf", "Shkrimtare angleze e modernizmit."),
-                ("james", "James Clear", "Autor dhe folës mbi zakonet dhe përmirësimin personal."),
-                ("carl", "Carl Sagan", "Astronom dhe komunikues i njohur i shkencës."),
+                ("antoine", "Antoine de Saint-Exupéry", "Scrittore e aviatore francese."),
+                ("virginia", "Virginia Woolf", "Scrittrice inglese del modernismo."),
+                ("james", "James Clear", "Autore e divulgatore di abitudini e crescita personale."),
+                ("carl", "Carl Sagan", "Astronomo e noto divulgatore scientifico."),
             ]
         }
 
@@ -34,7 +34,7 @@ class Command(BaseCommand):
             {
                 "title": "Princi i Vogël",
                 "slug": "princi-i-vogel",
-                "description": "Një udhëtim i paharrueshëm mbi miqësinë, dashurinë dhe atë që ka vërtet rëndësi.",
+                "description": "Un viaggio indimenticabile sull'amicizia, sull'amore e su ciò che conta davvero.",
                 "author": authors["antoine"],
                 "language": "sq",
                 "format": Book.Format.EBOOK,
@@ -44,7 +44,7 @@ class Command(BaseCommand):
             {
                 "title": "Zakone Atomike",
                 "slug": "zakone-atomike",
-                "description": "Një mënyrë praktike për të ndërtuar zakone të mira dhe për të ndryshuar gradualisht jetën e përditshme.",
+                "description": "Un metodo pratico per costruire buone abitudini e cambiare gradualmente la vita quotidiana.",
                 "author": authors["james"],
                 "language": "sq",
                 "format": Book.Format.BOTH,
@@ -54,7 +54,7 @@ class Command(BaseCommand):
             {
                 "title": "Dhoma e Zotit",
                 "slug": "dhoma-e-zotit",
-                "description": "Një roman i shkurtër mbi vetminë, identitetin dhe botën e brendshme të njeriut.",
+                "description": "Un breve romanzo sulla solitudine, sull'identità e sul mondo interiore dell'essere umano.",
                 "author": authors["virginia"],
                 "language": "en",
                 "format": Book.Format.EBOOK,
@@ -64,7 +64,7 @@ class Command(BaseCommand):
             {
                 "title": "Kozmos",
                 "slug": "kozmos",
-                "description": "Një eksplorim magjepsës i universit, historisë së shkencës dhe vendit tonë në të.",
+                "description": "Un'affascinante esplorazione dell'universo, della storia della scienza e del nostro posto al suo interno.",
                 "author": authors["carl"],
                 "language": "sq",
                 "format": Book.Format.AUDIOBOOK,
@@ -74,7 +74,7 @@ class Command(BaseCommand):
             {
                 "title": "Qyteti i Diellit",
                 "slug": "qyteti-i-diellit",
-                "description": "Një histori italiane mbi dijen, shoqërinë dhe ëndrrën për një botë më të mirë.",
+                "description": "Una storia italiana sul sapere, sulla società e sul sogno di un mondo migliore.",
                 "author": authors["carl"],
                 "language": "it",
                 "format": Book.Format.EBOOK,
@@ -84,7 +84,7 @@ class Command(BaseCommand):
             {
                 "title": "Hija e Erës",
                 "slug": "hija-e-eres",
-                "description": "Një mister spanjoll mes librave, kujtimeve dhe rrugëve të Barcelonës.",
+                "description": "Un mistero spagnolo tra libri, ricordi e le strade di Barcellona.",
                 "author": authors["virginia"],
                 "language": "es",
                 "format": Book.Format.BOTH,
@@ -100,7 +100,7 @@ class Command(BaseCommand):
                 defaults={**book_data, "is_published": True},
             )
             book.categories.set([categories[slug] for slug in category_slugs])
-            action = "Krijuar" if created else "Përditësuar"
+            action = "Creato" if created else "Aggiornato"
             self.stdout.write(f"{action}: {book.title}")
 
-        self.stdout.write(self.style.SUCCESS("Të dhënat demo u përgatitën me sukses."))
+        self.stdout.write(self.style.SUCCESS("I dati demo sono stati preparati con successo."))

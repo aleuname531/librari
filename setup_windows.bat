@@ -1,13 +1,13 @@
 @echo off
-echo Krijimi i ambientit virtual...
+echo Creazione dell'ambiente virtuale...
 py -m venv venv
 call venv\Scripts\activate
-echo Instalimi i paketave...
+echo Installazione dei pacchetti...
 py -m pip install -r requirements.txt
-echo Pergatitja e databazes...
+echo Preparazione del database...
 py manage.py migrate
 echo.
-echo Projekti eshte gati.
-echo Krijo administratorin me: py manage.py createsuperuser
-echo Pastaj nise me: py manage.py runserver
+echo Il progetto è pronto.
+echo Crea l'amministratore con: py manage.py createsuperuser
+echo Poi avvia il server con: py manage.py runserver 8000
 pause

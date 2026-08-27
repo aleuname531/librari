@@ -25,9 +25,9 @@ class Category(models.Model):
 
 class Book(models.Model):
     class Format(models.TextChoices):
-        EBOOK = "ebook", "E-libër"
-        AUDIOBOOK = "audio", "Audiolibër"
-        BOTH = "both", "Të dyja"
+        EBOOK = "ebook", "E-book"
+        AUDIOBOOK = "audio", "Audiolibro"
+        BOTH = "both", "Entrambi"
 
     title = models.CharField(max_length=220)
     slug = models.SlugField(max_length=240, unique=True)
@@ -66,7 +66,7 @@ class ReadingProgress(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reading_progress")
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="reader_progress")
     progress_percent = models.DecimalField(max_digits=5, decimal_places=2, default=0, validators=[MinValueValidator(0), MaxValueValidator(100)])
-    position = models.PositiveIntegerField(default=0, help_text="Faqja ose sekonda e fundit.")
+    position = models.PositiveIntegerField(default=0, help_text="Ultima pagina o secondo salvato.")
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="sq">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Librari, biblioteka jote dixhitale." />
-    <title>Librari | Biblioteka jote</title>
+    <meta name="description" content="Librari, la tua biblioteca digitale." />
+    <meta name="description" content="Librari, la tua biblioteca digitale." />
+    <title>Librari | La tua biblioteca</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
@@ -18,23 +19,23 @@
           <span>Librari</span>
         </a>
         <nav class="topnav" aria-label="Navigimi kryesor">
-          <a class="active" href="#catalog">Katalogu</a>
-          <a href="#library">Biblioteka ime</a>
-          <a href="#reading">Po lexoj</a>
+          <a class="active" href="#catalog">Catalogo</a>
+          <a href="#library">La mia biblioteca</a>
+          <a href="#reading">Sto leggendo</a>
         </nav>
         <button class="profile-button" id="profile-button" type="button" aria-label="Hap profilin">
           <span class="profile-avatar" id="profile-avatar">H</span>
-          <span class="profile-label" id="profile-label">Hyr</span>
+          <span class="profile-label" id="profile-label">Accedi</span>
         </button>
       </header>
 
       <main>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow">Biblioteka jote dixhitale</p>
-            <h1 id="hero-title">Gjej librin që të pret.</h1>
-            <p class="hero-description">Eksploro histori, ide dhe zëra të rinj. Ruaji në bibliotekën tënde dhe vazhdo leximin kudo.</p>
-            <a class="hero-link" href="#catalog">Eksploro katalogun <span aria-hidden="true">&rarr;</span></a>
+            <p class="eyebrow">La tua biblioteca digitale</p>
+            <h1 id="hero-title">Trova il libro che ti aspetta.</h1>
+            <p class="hero-description">Scopri storie, idee e nuove voci. Salvale nella tua biblioteca e continua a leggere ovunque.</p>
+            <a class="hero-link" href="#catalog">Esplora il catalogo <span aria-hidden="true">&rarr;</span></a>
           </div>
           <div class="hero-art" aria-hidden="true">
             <div class="art-sun"></div>
@@ -49,73 +50,73 @@
         <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">Zgjedhja e sotme</p>
-              <h2 id="catalog-title">Katalogu</h2>
+              <p class="eyebrow">La selezione di oggi</p>
+              <h2 id="catalog-title">Catalogo</h2>
             </div>
-            <span class="result-count" id="result-count">Duke ngarkuar...</span>
+            <span class="result-count" id="result-count">Caricamento...</span>
           </div>
 
           <form class="filters" id="filter-form">
             <label class="search-field">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <span class="sr-only">Kërko libër ose autor</span>
-              <input id="search" name="search" type="search" placeholder="Kërko titullin ose autorin..." />
+              <span class="sr-only">Cerca un libro o un autore</span>
+              <input id="search" name="search" type="search" placeholder="Cerca titolo o autore..." />
             </label>
             <label>
-              <span class="sr-only">Formati</span>
+              <span class="sr-only">Formato</span>
               <select id="format" name="format">
-                <option value="">Çdo format</option>
-                <option value="ebook">E-libër</option>
-                <option value="audio">Audiolibër</option>
-                <option value="both">Të dyja</option>
+                <option value="">Qualsiasi formato</option>
+                <option value="ebook">E-book</option>
+                <option value="audio">Audiolibro</option>
+                <option value="both">Entrambi</option>
               </select>
             </label>
             <label>
-              <span class="sr-only">Kategoria</span>
-              <select id="category" name="category"><option value="">Çdo kategori</option></select>
+              <span class="sr-only">Categoria</span>
+              <select id="category" name="category"><option value="">Qualsiasi categoria</option></select>
             </label>
             <label>
-              <span class="sr-only">Gjuha</span>
+              <span class="sr-only">Lingua</span>
               <select id="language" name="language">
-                <option value="">Çdo gjuhë</option><option value="sq">Shqip</option><option value="en">Anglisht</option><option value="it">Italiano</option><option value="es">Español</option>
+                <option value="">Qualsiasi lingua</option><option value="sq">Albanese</option><option value="en">Inglese</option><option value="it">Italiano</option><option value="es">Spagnolo</option>
               </select>
             </label>
             <label class="featured-toggle">
               <input id="featured" name="featured" type="checkbox" />
               <span class="toggle-track" aria-hidden="true"></span>
-              Vetëm të veçuar
+              Solo in evidenza
             </label>
           </form>
 
           <div id="catalog-status" class="catalog-status" role="status"></div>
           <div id="book-grid" class="book-grid"></div>
-          <button class="load-more" id="load-more" type="button" hidden>Më shumë libra</button>
+          <button class="load-more" id="load-more" type="button" hidden>Altri libri</button>
         </section>
 
         <section class="library-section" id="library" aria-labelledby="library-title">
-          <div class="section-heading"><div><p class="eyebrow">Hapësira jote</p><h2 id="library-title">Biblioteka ime</h2></div></div>
-          <div id="library-status" class="catalog-status">Hyr për të parë librat e ruajtur.</div>
+          <div class="section-heading"><div><p class="eyebrow">Il tuo spazio</p><h2 id="library-title">La mia biblioteca</h2></div></div>
+          <div id="library-status" class="catalog-status">Accedi per vedere i libri salvati.</div>
           <div id="library-grid" class="book-grid"></div>
         </section>
 
         <section class="library-section reading-section" id="reading" aria-labelledby="reading-title">
-          <div class="section-heading"><div><p class="eyebrow">Vazhdo aty ku mbete</p><h2 id="reading-title">Po lexoj</h2></div></div>
-          <div id="reading-status" class="catalog-status">Hyr për të parë librat e lënë përgjysmë.</div>
+          <div class="section-heading"><div><p class="eyebrow">Riprendi da dove hai lasciato</p><h2 id="reading-title">Sto leggendo</h2></div></div>
+          <div id="reading-status" class="catalog-status">Accedi per vedere i libri lasciati a metà.</div>
           <div id="reading-grid" class="book-grid"></div>
         </section>
       </main>
 
-      <footer class="footer"><span>Librari</span><span>Leximi është një udhëtim.</span></footer>
+      <footer class="footer"><span>Librari</span><span>La lettura è un viaggio.</span></footer>
     </div>
     <dialog class="auth-dialog" id="auth-dialog">
       <form class="auth-form" id="auth-form" method="dialog">
-        <button class="dialog-close" id="close-auth" type="button" aria-label="Mbyll">×</button>
-        <p class="eyebrow" id="auth-eyebrow">Mirë se erdhe</p><h2 id="auth-title">Hyr në Librari</h2>
-        <p class="auth-switch" id="auth-switch">Nuk ke llogari? <button type="button" id="toggle-auth">Regjistrohu</button></p>
-        <label>Përdoruesi<input id="auth-username" required autocomplete="username" /></label>
+        <button class="dialog-close" id="close-auth" type="button" aria-label="Chiudi">×</button>
+        <p class="eyebrow" id="auth-eyebrow">Benvenuto</p><h2 id="auth-title">Accedi a Librari</h2>
+        <p class="auth-switch" id="auth-switch">Non hai un account? <button type="button" id="toggle-auth">Registrati</button></p>
+        <label>Nome utente<input id="auth-username" required autocomplete="username" /></label>
         <label class="register-only" hidden>Email<input id="auth-email" type="email" autocomplete="email" /></label>
-        <label>Fjalëkalimi<input id="auth-password" type="password" required minlength="8" autocomplete="current-password" /></label>
-        <button class="auth-submit" type="submit" id="auth-submit">Hyr</button>
+        <label>Password<input id="auth-password" type="password" required minlength="8" autocomplete="current-password" /></label>
+        <button class="auth-submit" type="submit" id="auth-submit">Accedi</button>
         <p class="form-message" id="auth-message" role="alert"></p>
       </form>
     </dialog>

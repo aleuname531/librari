@@ -1,6 +1,6 @@
-# Prova të shpejta në Postman
+# Test rapidi con Postman
 
-## 1. Regjistro përdorues
+## 1. Registra un utente
 
 `POST http://127.0.0.1:8000/api/auth/register/`
 
@@ -14,7 +14,7 @@
 }
 ```
 
-## 2. Merr token-in JWT
+## 2. Ottieni il token JWT
 
 `POST http://127.0.0.1:8000/api/auth/token/`
 
@@ -25,11 +25,11 @@
 }
 ```
 
-Kopjo vlerën `access` dhe vendose në Postman:
+Copia il valore `access` e impostalo in Postman:
 
 `Authorization: Bearer TOKENI_YT`
 
-## 3. Ruaj një libër
+## 3. Salva un libro
 
 `POST http://127.0.0.1:8000/api/my-library/`
 
@@ -39,7 +39,7 @@ Kopjo vlerën `access` dhe vendose në Postman:
 }
 ```
 
-## 4. Ruaj progresin
+## 4. Salva il progresso
 
 `POST http://127.0.0.1:8000/api/progress/`
 
@@ -51,7 +51,7 @@ Kopjo vlerën `access` dhe vendose në Postman:
 }
 ```
 
-## 5. Dil nga sesioni
+## 5. Chiudi la sessione
 
 `POST http://127.0.0.1:8000/api/auth/logout/`
 

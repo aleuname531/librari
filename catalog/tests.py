@@ -8,12 +8,12 @@ from .models import Author, Book, Category, ReadingProgress, UserLibrary
 
 class CatalogApiTests(APITestCase):
     def setUp(self):
-        self.author = Author.objects.create(name="Autor Test")
-        self.category = Category.objects.create(name="Roman", slug="roman")
+        self.author = Author.objects.create(name="Autore Test")
+        self.category = Category.objects.create(name="Romanzo", slug="roman")
         self.book = Book.objects.create(
-            title="Libri Test",
+            title="Libro Test",
             slug="libri-test",
-            description="Përshkrim",
+            description="Descrizione",
             author=self.author,
             language="sq",
             format=Book.Format.EBOOK,
@@ -46,9 +46,9 @@ class CatalogApiTests(APITestCase):
 
     def test_unpublished_books_are_hidden_from_catalog(self):
         Book.objects.create(
-            title="Libri Privat",
+                title="Libro Privato",
             slug="libri-privat",
-            description="Nuk publikohet",
+                description="Non pubblicato",
             author=self.author,
             is_published=False,
         )
@@ -91,9 +91,9 @@ class CatalogApiTests(APITestCase):
 
     def test_user_cannot_save_unpublished_book(self):
         draft = Book.objects.create(
-            title="Draft Test",
+                title="Bozza Test",
             slug="draft-test",
-            description="Nuk është gati",
+                description="Non è pronto",
             author=self.author,
             is_published=False,
         )
@@ -158,7 +158,7 @@ class CatalogApiTests(APITestCase):
             {
                 "title": "Libër i ri",
                 "slug": "liber-i-ri",
-                "description": "Përshkrim",
+                "description": "Descrizione",
                 "author": self.author.id,
                 "categories": [self.category.id],
                 "format": "ebook",
@@ -176,7 +176,7 @@ class CatalogApiTests(APITestCase):
         user = User.objects.create_user(username="reader", password="password123")
         self.client.force_authenticate(user)
 
-        response = self.client.post(reverse("book-list"), {"title": "Nuk lejohet"})
+        response = self.client.post(reverse("book-list"), {"title": "Non consentito"})
 
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
@@ -190,7 +190,7 @@ class CatalogApiTests(APITestCase):
             {
                 "title": "Skedar i pavlefshëm",
                 "slug": "skedar-i-pavlefshem",
-                "description": "Përshkrim",
+                "description": "Descrizione",
                 "author": self.author.id,
                 "format": "ebook",
                 "ebook_file": fake_pdf,

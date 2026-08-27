@@ -13,8 +13,8 @@ function renderBooks(books) {
   if (!books.length) {
     grid.innerHTML = `
       <div class="empty-state">
-        <h3>Katalogu po pret historitë e para.</h3>
-        <p>Nuk u gjetën libra me këto filtra.</p>
+        <h3>Il catalogo aspetta le sue prime storie.</h3>
+        <p>Nessun libro trovato con questi filtri.</p>
       </div>`;
     return;
   }
@@ -30,9 +30,9 @@ function renderBooks(books) {
         <div class="book-cover">${cover}</div>
         <div class="book-info">
           <h3 class="book-title">${escapeHtml(book.title)}</h3>
-          <p class="book-author">${escapeHtml(book.author?.name || "Autor i panjohur")}</p>
+          <p class="book-author">${escapeHtml(book.author?.name || "Autore sconosciuto")}</p>
           <div class="book-meta"><span>${escapeHtml(book.format)}</span>${categories ? `<span>· ${escapeHtml(categories)}</span>` : ""}</div>
-          <button class="save-button" data-book-id="${book.id}" type="button">+ Ruaj</button>
+          <button class="save-button" data-book-id="${book.id}" type="button">+ Salva</button>
         </div>
       </article>`;
   }).join("");
@@ -67,13 +67,13 @@ async function loadBooks(url = null, append = false) {
   if (category) params.set("category", category);
   if (language) params.set("language", language);
 
-  status.textContent = "Duke kërkuar në katalog...";
+  status.textContent = "Ricerca nel catalogo...";
   try {
     const response = await fetch(url || `${API_URL}?${params}`);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (currentRequest !== requestId) return;
-    resultCount.textContent = `${data.count} ${data.count === 1 ? "libër" : "libra"}`;
+    resultCount.textContent = `${data.count} ${data.count === 1 ? "libro" : "libri"}`;
     status.textContent = "";
     books = append ? [...books, ...(data.results || [])] : (data.results || []);
     nextPage = data.next;
@@ -82,8 +82,8 @@ async function loadBooks(url = null, append = false) {
     grid.querySelectorAll(".save-button").forEach((button) => button.addEventListener("click", saveBook));
   } catch (error) {
     if (currentRequest !== requestId) return;
-    resultCount.textContent = "Pa lidhje";
-    status.textContent = "API nuk është e arritshme. Kontrollo që Django të jetë ndezur në portin 8000.";
+    resultCount.textContent = "Nessuna connessione";
+    status.textContent = "API non raggiungibile. Controlla che Django sia attivo sulla porta 8000.";
     grid.innerHTML = "";
   }
 }
@@ -141,10 +141,10 @@ function renderBookSummary(item, progress = null, editable = false, removable = 
     <div class="book-cover"><span class="book-cover-title">${escapeHtml(book.title)}</span></div>
     <div class="book-info">
       <h3 class="book-title">${escapeHtml(book.title)}</h3>
-      <p class="book-author">${escapeHtml(book.author?.name || "Autor i panjohur")}</p>
-      ${progress ? `<div class="progress-meta"><span>${percent}% e përfunduar</span><span>Faqja/sekonda ${progress.position}</span></div><div class="progress-bar" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%"></span></div>` : ""}
-      ${editable ? `<label class="progress-editor">Progresi <input class="progress-input" data-book-id="${item.book_detail.id}" type="range" min="0" max="100" step="1" value="${percent || 0}" /><button class="progress-save" data-book-id="${item.book_detail.id}" type="button">Ruaj progresin</button></label>` : ""}
-      ${removable ? `<button class="remove-book" data-library-id="${item.id}" type="button">Hiq nga biblioteka</button>` : ""}
+      <p class="book-author">${escapeHtml(book.author?.name || "Autore sconosciuto")}</p>
+      ${progress ? `<div class="progress-meta"><span>${percent}% completato</span><span>Pagina/secondo ${progress.position}</span></div><div class="progress-bar" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%"></span></div>` : ""}
+      ${editable ? `<label class="progress-editor">Progresso <input class="progress-input" data-book-id="${item.book_detail.id}" type="range" min="0" max="100" step="1" value="${percent || 0}" /><button class="progress-save" data-book-id="${item.book_detail.id}" type="button">Salva progresso</button></label>` : ""}
+      ${removable ? `<button class="remove-book" data-library-id="${item.id}" type="button">Rimuovi dalla biblioteca</button>` : ""}
     </div>
   </article>`;
 }
@@ -153,15 +153,15 @@ async function saveBook(event) {
   if (!token()) return openAuth();
   const button = event.currentTarget;
   button.disabled = true;
-  button.textContent = "Duke ruajtur...";
+  button.textContent = "Salvataggio...";
   const response = await authenticatedFetch(`${API_ROOT}my-library/`, { method: "POST", body: JSON.stringify({ book: button.dataset.bookId }) });
   if (response.ok) {
-    button.textContent = "✓ Ruajtur";
+    button.textContent = "✓ Salvato";
     await loadLibrary();
     document.querySelector("#library").scrollIntoView({ behavior: "smooth", block: "start" });
   } else {
     button.disabled = false;
-    button.textContent = response.status === 400 ? "Tashmë i ruajtur" : "Nuk u ruajt";
+    button.textContent = response.status === 400 ? "Già salvato" : "Salvataggio non riuscito";
   }
 }
 
@@ -173,17 +173,17 @@ async function saveProgress(event) {
     body: JSON.stringify({ book: bookId, progress_percent: input.value, position: 0 }),
   });
   if (response.ok) await loadReadingProgress();
-  event.currentTarget.textContent = response.ok ? "U ruajt" : "Provo përsëri";
+  event.currentTarget.textContent = response.ok ? "Salvato" : "Riprova";
 }
 
 async function removeBook(event) {
   const button = event.currentTarget;
-  if (!window.confirm("Ta heqim këtë libër nga biblioteka?")) return;
+  if (!window.confirm("Rimuovere questo libro dalla biblioteca?")) return;
   button.disabled = true;
   const response = await authenticatedFetch(`${API_ROOT}my-library/${button.dataset.libraryId}/`, { method: "DELETE" });
   if (response.ok) await loadLibrary();
   button.disabled = false;
-  button.textContent = response.ok ? "U hoq" : "Provo përsëri";
+  button.textContent = response.ok ? "Rimosso" : "Riprova";
 }
 
 async function loadLibrary() {
@@ -197,7 +197,7 @@ async function loadLibrary() {
   }
   const progressItems = await loadAllPages(`${API_ROOT}progress/`) || [];
   const progressByBook = new Map(progressItems.map((item) => [String(item.book), item]));
-  document.querySelector("#library-status").textContent = items.length ? `${items.length} libra të ruajtur.` : "Biblioteka jote është bosh.";
+  document.querySelector("#library-status").textContent = items.length ? `${items.length} ${items.length === 1 ? "libro salvato" : "libri salvati"}.` : "La tua biblioteca è vuota.";
   document.querySelector("#library-grid").innerHTML = items.map((item) => renderBookSummary(item, progressByBook.get(String(item.book_detail.id)), true, true)).join("");
   document.querySelectorAll(".progress-save").forEach((button) => button.addEventListener("click", saveProgress));
   document.querySelectorAll(".remove-book").forEach((button) => button.addEventListener("click", removeBook));
@@ -209,22 +209,22 @@ async function loadReadingProgress() {
   const readingStatus = document.querySelector("#reading-status");
   if (!token()) {
     grid.innerHTML = "";
-    readingStatus.textContent = "Hyr për të parë librat e lënë përgjysmë.";
+    readingStatus.textContent = "Accedi per vedere i libri lasciati a metà.";
     return;
   }
   const items = await loadAllPages(`${API_ROOT}progress/`);
   if (items === null) return;
   const unfinished = items.filter((item) => Number(item.progress_percent) < 100);
-  readingStatus.textContent = unfinished.length ? `${unfinished.length} libra në vazhdim.` : "Nuk ke libra të lënë përgjysmë.";
+  readingStatus.textContent = unfinished.length ? `${unfinished.length} ${unfinished.length === 1 ? "libro in corso" : "libri in corso"}.` : "Non hai libri lasciati a metà.";
   grid.innerHTML = unfinished.map((item) => renderBookSummary(item, item)).join("");
 }
 
 function openAuth() { document.querySelector("#auth-dialog").showModal(); }
 function updateAuthMode() {
   document.querySelectorAll(".register-only").forEach((element) => { element.hidden = !registerMode; });
-  document.querySelector("#auth-title").textContent = registerMode ? "Krijo llogari" : "Hyr në Librari";
-  document.querySelector("#auth-submit").textContent = registerMode ? "Regjistrohu" : "Hyr";
-  document.querySelector("#auth-switch").innerHTML = registerMode ? "Ke llogari? <button type=\"button\" id=\"toggle-auth\">Hyr</button>" : "Nuk ke llogari? <button type=\"button\" id=\"toggle-auth\">Regjistrohu</button>";
+  document.querySelector("#auth-title").textContent = registerMode ? "Crea un account" : "Accedi a Librari";
+  document.querySelector("#auth-submit").textContent = registerMode ? "Registrati" : "Accedi";
+  document.querySelector("#auth-switch").innerHTML = registerMode ? "Hai già un account? <button type=\"button\" id=\"toggle-auth\">Accedi</button>" : "Non hai un account? <button type=\"button\" id=\"toggle-auth\">Registrati</button>";
   document.querySelector("#toggle-auth").addEventListener("click", () => { registerMode = !registerMode; updateAuthMode(); });
 }
 
@@ -237,12 +237,11 @@ async function submitAuth(event) {
   const response = await fetch(`${API_ROOT}${endpoint}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await response.json();
   if (!response.ok) return (document.querySelector("#auth-message").textContent = Object.values(data).flat().join(" "));
-  if (registerMode) { registerMode = false; updateAuthMode(); return (document.querySelector("#auth-message").textContent = "Llogaria u krijua. Tani hyr me të dhënat e tua."); }
+  if (registerMode) { registerMode = false; updateAuthMode(); return (document.querySelector("#auth-message").textContent = "Account creato. Ora accedi con i tuoi dati."); }
   localStorage.setItem("librari_access", data.access); localStorage.setItem("librari_refresh", data.refresh);
   document.querySelector("#auth-dialog").close(); updateProfile(); loadLibrary();
 }
 
-function updateProfile() { document.querySelector("#profile-label").textContent = token() ? "Dil" : "Hyr"; }
 async function logout() {
   const refresh = localStorage.getItem("librari_refresh");
   if (refresh && token()) await authenticatedFetch(`${API_ROOT}auth/logout/`, { method: "POST", body: JSON.stringify({ refresh }) });
@@ -250,11 +249,11 @@ async function logout() {
   updateProfile();
   document.querySelector("#library-grid").innerHTML = "";
   document.querySelector("#reading-grid").innerHTML = "";
-  document.querySelector("#library-status").textContent = "Hyr për të parë librat e ruajtur.";
-  document.querySelector("#reading-status").textContent = "Hyr për të parë librat e lënë përgjysmë.";
+  document.querySelector("#library-status").textContent = "Accedi per vedere i libri salvati.";
+  document.querySelector("#reading-status").textContent = "Accedi per vedere i libri lasciati a metà.";
 }
 
-function updateProfile() { document.querySelector("#profile-label").textContent = token() ? "Dil" : "Hyr"; }
+function updateProfile() { document.querySelector("#profile-label").textContent = token() ? "Esci" : "Accedi"; }
 
 let searchTimer;
 form.addEventListener("submit", (event) => { event.preventDefault(); loadBooks(); });
@@ -267,7 +266,6 @@ document.querySelector("#featured").addEventListener("change", loadBooks);
 document.querySelector("#category").addEventListener("change", loadBooks);
 document.querySelector("#language").addEventListener("change", loadBooks);
 document.querySelector("#load-more").addEventListener("click", () => loadBooks(nextPage, true));
-document.querySelector("#profile-button").addEventListener("click", () => { if (token()) { localStorage.clear(); updateProfile(); document.querySelector("#library-grid").innerHTML = ""; document.querySelector("#reading-grid").innerHTML = ""; document.querySelector("#library-status").textContent = "Hyr për të parë librat e ruajtur."; document.querySelector("#reading-status").textContent = "Hyr për të parë librat e lënë përgjysmë."; } else openAuth(); });
 document.querySelector("#profile-button").addEventListener("click", () => { if (token()) logout(); else openAuth(); });
 document.querySelector("#close-auth").addEventListener("click", () => document.querySelector("#auth-dialog").close());
 document.querySelector("#auth-form").addEventListener("submit", submitAuth);
