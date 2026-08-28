@@ -157,8 +157,7 @@ async function saveBook(event) {
   const response = await authenticatedFetch(`${API_ROOT}my-library/`, { method: "POST", body: JSON.stringify({ book: button.dataset.bookId }) });
   if (response.ok) {
     button.textContent = "✓ Ruajtur";
-    await loadLibrary();
-    document.querySelector("#library").scrollIntoView({ behavior: "smooth", block: "start" });
+    window.location.href = "./library.html";
   } else {
     button.disabled = false;
     button.textContent = response.status === 400 ? "Tashmë i ruajtur" : "Nuk u ruajt";
@@ -239,7 +238,7 @@ async function submitAuth(event) {
   if (!response.ok) return (document.querySelector("#auth-message").textContent = Object.values(data).flat().join(" "));
   if (registerMode) { registerMode = false; updateAuthMode(); return (document.querySelector("#auth-message").textContent = "Llogaria u krijua. Tani hyr me të dhënat e tua."); }
   localStorage.setItem("librari_access", data.access); localStorage.setItem("librari_refresh", data.refresh);
-  document.querySelector("#auth-dialog").close(); updateProfile(); loadLibrary();
+  document.querySelector("#auth-dialog").close(); updateProfile(); window.location.href = "./library.html";
 }
 
 async function logout() {
@@ -247,10 +246,6 @@ async function logout() {
   if (refresh && token()) await authenticatedFetch(`${API_ROOT}auth/logout/`, { method: "POST", body: JSON.stringify({ refresh }) });
   localStorage.clear();
   updateProfile();
-  document.querySelector("#library-grid").innerHTML = "";
-  document.querySelector("#reading-grid").innerHTML = "";
-  document.querySelector("#library-status").textContent = "Hyr për të parë librat e ruajtur.";
-  document.querySelector("#reading-status").textContent = "Hyr për të parë librat e lënë përgjysmë.";
 }
 
 function updateProfile() { document.querySelector("#profile-label").textContent = token() ? "Dil" : "Hyr"; }
@@ -272,5 +267,4 @@ document.querySelector("#auth-form").addEventListener("submit", submitAuth);
 document.querySelector("#toggle-auth").addEventListener("click", () => { registerMode = true; updateAuthMode(); });
 loadCategories();
 updateProfile();
-loadLibrary();
 loadBooks();

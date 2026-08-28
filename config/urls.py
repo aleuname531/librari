@@ -11,12 +11,14 @@ from accounts.views import LoginView, LogoutView
 FRONTEND_ROOT = Path(settings.BASE_DIR) / "frontend"
 
 
-def frontend_index(request):
-    return FileResponse(open(FRONTEND_ROOT / "index.html", "rb"), content_type="text/html")
+def serve_frontend_file(request, filename):
+    return FileResponse(open(FRONTEND_ROOT / filename, "rb"), content_type="text/html")
 
 urlpatterns = [
-    path("", frontend_index, name="frontend-index"),
-    re_path(r"^(?P<path>app\.js|styles\.css)$", lambda request, path: serve(request, path, document_root=FRONTEND_ROOT)),
+    path("", lambda request: serve_frontend_file(request, "index.html"), name="frontend-index"),
+    path("library.html", lambda request: serve_frontend_file(request, "library.html"), name="frontend-library"),
+    path("reading.html", lambda request: serve_frontend_file(request, "reading.html"), name="frontend-reading"),
+    re_path(r"^(?P<path>app\.js|account\.js|styles\.css)$", lambda request, path: serve(request, path, document_root=FRONTEND_ROOT)),
     path("admin/", admin.site.urls),
     path("api/auth/register/", include("accounts.urls")),
     path("api/auth/token/", LoginView.as_view(), name="token_obtain_pair"),

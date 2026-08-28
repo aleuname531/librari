@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Librat që po lexon." />
+    <title>Po lexoj | Librari</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="reading">
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">L</span><span>Librari</span></a>
+        <nav class="topnav" aria-label="Navigimi kryesor">
+          <a href="./">Katalogu</a><a href="./library.html">Biblioteka ime</a><a class="active" href="./reading.html">Po lexoj</a>
+        </nav>
+        <button class="profile-button" id="profile-button" type="button"><span class="profile-avatar">H</span><span class="profile-label" id="profile-label">Dil</span></button>
+      </header>
+      <main>
+        <section class="library-section standalone-section" aria-labelledby="reading-title">
+          <div class="section-heading"><div><p class="eyebrow">Vazhdo aty ku mbete</p><h1 id="reading-title">Po lexoj</h1></div></div>
+          <div id="reading-status" class="catalog-status">Po ngarkohen librat...</div>
+          <div id="reading-grid" class="book-grid"></div>
+        </section>
+      </main>
+      <footer class="footer"><span>Librari</span><a href="./library.html">Biblioteka ime &rarr;</a></footer>
+    </div>
+    <script src="./account.js" defer></script>
+  </body>
+</html>

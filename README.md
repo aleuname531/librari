@@ -34,14 +34,11 @@ API: `http://127.0.0.1:8000/api/books/`
 
 ## Frontend-i lokal
 
-Frontend-i i parë ndodhet te dosja `frontend/` dhe përdor API-n Django.
-Në një terminal tjetër, nga dosja e projektit, nise me:
+Frontend-i shërbehet nga Django në të njëjtin port me API-n.
 
-```powershell
-py -m http.server 3000 --directory frontend
-```
-
-Frontend: `http://127.0.0.1:3000/`
+Frontend: `http://127.0.0.1:8000/`
+Biblioteka: `http://127.0.0.1:8000/library.html`
+Po lexoj: `http://127.0.0.1:8000/reading.html`
 
 Për të mbushur katalogun me të dhëna demo:
 
