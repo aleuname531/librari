@@ -8,6 +8,7 @@ let requestId = 0;
 let nextPage = null;
 let registerMode = false;
 let books = [];
+let favoriteByBook = new Map();
 
 function renderBooks(books) {
   if (!books.length) {
@@ -32,7 +33,7 @@ function renderBooks(books) {
           <h3 class="book-title">${escapeHtml(book.title)}</h3>
           <p class="book-author">${escapeHtml(book.author?.name || "Autor i panjohur")}</p>
           <div class="book-meta"><span>${escapeHtml(book.format)}</span>${categories ? `<span>· ${escapeHtml(categories)}</span>` : ""}</div>
-          <button class="save-button" data-book-id="${book.id}" type="button">+ Ruaj</button>
+          <div class="book-actions"><button class="save-button" data-book-id="${book.id}" type="button">+ Ruaj</button><button class="favorite-button ${favoriteByBook.has(String(book.id)) ? "is-favorite" : ""}" data-book-id="${book.id}" type="button" aria-label="${favoriteByBook.has(String(book.id)) ? "Hiq nga të preferuarat" : "Shto te të preferuarat"}" aria-pressed="${favoriteByBook.has(String(book.id))}">&#9829;</button></div>
         </div>
       </article>`;
   }).join("");
@@ -73,6 +74,7 @@ async function loadBooks(url = null, append = false) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (currentRequest !== requestId) return;
+    await loadFavorites();
     resultCount.textContent = `${data.count} ${data.count === 1 ? "libër" : "libra"}`;
     status.textContent = "";
     books = append ? [...books, ...(data.results || [])] : (data.results || []);
@@ -80,12 +82,39 @@ async function loadBooks(url = null, append = false) {
     document.querySelector("#load-more").hidden = !nextPage;
     renderBooks(books);
     grid.querySelectorAll(".save-button").forEach((button) => button.addEventListener("click", saveBook));
+    grid.querySelectorAll(".favorite-button").forEach((button) => button.addEventListener("click", toggleFavorite));
   } catch (error) {
     if (currentRequest !== requestId) return;
     resultCount.textContent = "Pa lidhje";
     status.textContent = "API nuk është e arritshme. Kontrollo që Django të jetë ndezur në portin 8000.";
     grid.innerHTML = "";
   }
+}
+
+async function loadFavorites() {
+  favoriteByBook = new Map();
+  if (!token()) return;
+  const items = await loadAllPages(`${API_ROOT}favorites/`);
+  if (items) items.forEach((item) => favoriteByBook.set(String(item.book), item));
+}
+
+async function toggleFavorite(event) {
+  if (!token()) return openAuth();
+  const button = event.currentTarget;
+  const bookId = String(button.dataset.bookId);
+  const favorite = favoriteByBook.get(bookId);
+  button.disabled = true;
+  const response = favorite
+    ? await authenticatedFetch(`${API_ROOT}favorites/${favorite.id}/`, { method: "DELETE" })
+    : await authenticatedFetch(`${API_ROOT}favorites/`, { method: "POST", body: JSON.stringify({ book: bookId }) });
+  if (response.ok) {
+    if (favorite) favoriteByBook.delete(bookId);
+    else favoriteByBook.set(bookId, await response.json());
+    button.classList.toggle("is-favorite", !favorite);
+    button.setAttribute("aria-pressed", String(!favorite));
+    button.setAttribute("aria-label", !favorite ? "Hiq nga të preferuarat" : "Shto te të preferuarat");
+  }
+  button.disabled = false;
 }
 
 async function loadCategories() {

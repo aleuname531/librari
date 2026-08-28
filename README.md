@@ -39,6 +39,7 @@ Frontend-i shërbehet nga Django në të njëjtin port me API-n.
 Frontend: `http://127.0.0.1:8000/`
 Biblioteka: `http://127.0.0.1:8000/library.html`
 Po lexoj: `http://127.0.0.1:8000/reading.html`
+Të preferuarat: `http://127.0.0.1:8000/favorites.html`
 
 Për të mbushur katalogun me të dhëna demo:
 
@@ -61,6 +62,7 @@ py manage.py seed_demo
 | GET | `/api/books/?format=ebook` | Filtrimi sipas formatit |
 | GET | `/api/books/?featured=true` | Librat e veçuar |
 | GET/POST/DELETE | `/api/my-library/` | Librat e përdoruesit |
+| GET/POST/DELETE | `/api/favorites/` | Librat e preferuar |
 | GET/POST | `/api/progress/` | Progresi |
 | GET/POST | `/api/bookmarks/` | Faqeruajtëset |
 | GET/POST | `/api/notes/` | Shënimet |

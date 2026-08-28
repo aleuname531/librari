@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from pathlib import Path
-from .models import Author, Bookmark, Book, Category, Note, ReadingProgress, UserLibrary
+from .models import Author, Bookmark, Book, Category, Favorite, Note, ReadingProgress, UserLibrary
 
 MAX_COVER_SIZE = 5 * 1024 * 1024
 MAX_BOOK_FILE_SIZE = 100 * 1024 * 1024
@@ -88,6 +88,21 @@ class UserLibrarySerializer(PublishedBookSerializerMixin, serializers.ModelSeria
         user = self.context["request"].user
         if self.instance is None and UserLibrary.objects.filter(user=user, book=book).exists():
             raise serializers.ValidationError("Ky libër është tashmë në bibliotekën tënde.")
+        return book
+
+class FavoriteSerializer(PublishedBookSerializerMixin, serializers.ModelSerializer):
+    book_detail = BookSerializer(source="book", read_only=True)
+
+    class Meta:
+        model = Favorite
+        fields = ("id", "book", "book_detail", "added_at")
+        read_only_fields = ("added_at",)
+
+    def validate_book(self, book):
+        book = super().validate_book(book)
+        user = self.context["request"].user
+        if self.instance is None and Favorite.objects.filter(user=user, book=book).exists():
+            raise serializers.ValidationError("Ky libër është tashmë te të preferuarat.")
         return book
 
 class ReadingProgressSerializer(PublishedBookSerializerMixin, serializers.ModelSerializer):

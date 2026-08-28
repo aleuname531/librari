@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Author, Bookmark, Book, Category, Note, ReadingProgress, UserLibrary
+from .models import Author, Bookmark, Book, Category, Favorite, Note, ReadingProgress, UserLibrary
 
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
@@ -15,6 +15,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 admin.site.register(Author)
 admin.site.register(UserLibrary)
+admin.site.register(Favorite)
 admin.site.register(ReadingProgress)
 admin.site.register(Bookmark)
 admin.site.register(Note)

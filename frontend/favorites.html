@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Librat e tu të preferuar." />
+    <title>Të preferuarat | Librari</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="favorites">
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">L</span><span>Librari</span></a>
+        <nav class="topnav" aria-label="Navigimi kryesor">
+          <a href="./">Katalogu</a><a href="./library.html">Biblioteka ime</a><a href="./reading.html">Po lexoj</a><a class="active" href="./favorites.html">Të preferuarat</a>
+        </nav>
+        <button class="profile-button" id="profile-button" type="button"><span class="profile-avatar">H</span><span class="profile-label" id="profile-label">Dil</span></button>
+      </header>
+      <main>
+        <section class="library-section standalone-section" aria-labelledby="favorites-title">
+          <div class="section-heading"><div><p class="eyebrow">Zgjedhjet e tua</p><h1 id="favorites-title">Të preferuarat</h1></div></div>
+          <div id="favorites-status" class="catalog-status">Po ngarkohen të preferuarat...</div>
+          <div id="favorites-grid" class="book-grid"></div>
+        </section>
+      </main>
+      <footer class="footer"><span>Librari</span><a href="./">Kthehu te katalogu &rarr;</a></footer>
+    </div>
+    <script src="./account.js" defer></script>
+  </body>
+</html>

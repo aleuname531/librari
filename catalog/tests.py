@@ -4,7 +4,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
-from .models import Author, Book, Category, ReadingProgress, UserLibrary
+from .models import Author, Book, Category, Favorite, ReadingProgress, UserLibrary
 
 class CatalogApiTests(APITestCase):
     def setUp(self):
@@ -125,6 +125,30 @@ class CatalogApiTests(APITestCase):
 
         self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(UserLibrary.objects.filter(user=user, book=self.book).exists())
+
+    def test_user_can_add_and_remove_favorite(self):
+        user = User.objects.create_user(username="favorite-user", password="password123")
+        self.client.force_authenticate(user)
+
+        create_response = self.client.post(reverse("favorite-list"), {"book": self.book.id})
+        list_response = self.client.get(reverse("favorite-list"))
+        delete_response = self.client.delete(reverse("favorite-detail", args=[create_response.data["id"]]))
+
+        self.assertEqual(create_response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(list_response.data["results"][0]["book_detail"]["title"], self.book.title)
+        self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(Favorite.objects.filter(user=user, book=self.book).exists())
+
+    def test_user_cannot_see_another_users_favorites(self):
+        first_user = User.objects.create_user(username="first-favorite", password="password123")
+        second_user = User.objects.create_user(username="second-favorite", password="password123")
+        Favorite.objects.create(user=first_user, book=self.book)
+        self.client.force_authenticate(second_user)
+
+        response = self.client.get(reverse("favorite-list"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
 
     def test_user_sees_only_own_library_items(self):
         first_user = User.objects.create_user(username="first", password="password123")

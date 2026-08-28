@@ -57,6 +57,10 @@ function bookCard(book, progress = null, libraryId = null) {
   return `<article class="book-card"><div class="book-cover"><span class="book-cover-title">${escapeHtml(book.title)}</span></div><div class="book-info"><h2 class="book-title">${escapeHtml(book.title)}</h2><p class="book-author">${escapeHtml(book.author?.name || "Autor i panjohur")}</p>${progress ? `<div class="progress-meta"><span>${percent}% e përfunduar</span><span>Faqja/sekonda ${progress.position}</span></div><div class="progress-bar" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100"><span style="width:${percent}%"></span></div>` : ""}${libraryId ? `<label class="progress-editor">Progresi <input class="progress-input" data-book-id="${book.id}" type="range" min="0" max="100" step="1" value="${percent}" /><button class="progress-save" data-book-id="${book.id}" type="button">Ruaj progresin</button></label><button class="remove-book" data-library-id="${libraryId}" type="button">Hiq nga biblioteka</button>` : ""}</div></article>`;
 }
 
+function favoriteCard(item) {
+  return `<article class="book-card"><div class="book-cover"><span class="book-cover-title">${escapeHtml(item.book_detail.title)}</span></div><div class="book-info"><h2 class="book-title">${escapeHtml(item.book_detail.title)}</h2><p class="book-author">${escapeHtml(item.book_detail.author?.name || "Autor i panjohur")}</p><button class="remove-favorite" data-favorite-id="${item.id}" type="button">Hiq nga të preferuarat</button></div></article>`;
+}
+
 async function saveProgress(event) {
   const bookId = event.currentTarget.dataset.bookId;
   const input = document.querySelector(`.progress-input[data-book-id="${bookId}"]`);
@@ -72,6 +76,12 @@ async function removeBook(event) {
   if (response.ok) await loadPage();
 }
 
+async function removeFavorite(event) {
+  const button = event.currentTarget;
+  const response = await authenticatedFetch(`${API_ROOT}favorites/${button.dataset.favoriteId}/`, { method: "DELETE" });
+  if (response.ok) await loadPage();
+}
+
 async function loadPage() {
   const page = document.body.dataset.page;
   const status = document.querySelector(`#${page}-status`);
@@ -81,20 +91,25 @@ async function loadPage() {
     grid.innerHTML = "";
     return;
   }
-  const items = await loadAllPages(`${API_ROOT}${page === "library" ? "my-library" : "progress"}/`);
+  const endpoint = page === "library" ? "my-library" : page === "reading" ? "progress" : "favorites";
+  const items = await loadAllPages(`${API_ROOT}${endpoint}/`);
   if (items === null) return clearSession();
   if (page === "library") {
     const progressItems = await loadAllPages(`${API_ROOT}progress/`) || [];
     const progressByBook = new Map(progressItems.map((item) => [String(item.book), item]));
     status.textContent = items.length ? `${items.length} libra të ruajtur.` : "Biblioteka jote është bosh.";
     grid.innerHTML = items.map((item) => bookCard(item.book_detail, progressByBook.get(String(item.book)), item.id)).join("");
-  } else {
+  } else if (page === "reading") {
     const unfinished = items.filter((item) => Number(item.progress_percent) < 100);
     status.textContent = unfinished.length ? `${unfinished.length} libra në vazhdim.` : "Nuk ke libra të lënë përgjysmë.";
     grid.innerHTML = unfinished.map((item) => bookCard(item.book_detail, item)).join("");
+  } else {
+    status.textContent = items.length ? `${items.length} ${items.length === 1 ? "i preferuari" : "të preferuara"}.` : "Nuk ke ende libra të preferuar.";
+    grid.innerHTML = items.map((item) => favoriteCard(item)).join("");
   }
   document.querySelectorAll(".progress-save").forEach((button) => button.addEventListener("click", saveProgress));
   document.querySelectorAll(".remove-book").forEach((button) => button.addEventListener("click", removeBook));
+  document.querySelectorAll(".remove-favorite").forEach((button) => button.addEventListener("click", removeFavorite));
 }
 
 document.querySelector("#profile-button").addEventListener("click", async () => {

@@ -2,9 +2,9 @@ from django.db import IntegrityError, transaction
 from django.db.models import Q
 from rest_framework import permissions, status, viewsets
 from rest_framework.response import Response
-from .models import Author, Bookmark, Book, Category, Note, ReadingProgress, UserLibrary
+from .models import Author, Bookmark, Book, Category, Favorite, Note, ReadingProgress, UserLibrary
 from .permissions import IsAdminOrReadOnly
-from .serializers import AdminBookSerializer, AuthorSerializer, BookmarkSerializer, BookSerializer, CategorySerializer, NoteSerializer, ReadingProgressSerializer, UserLibrarySerializer
+from .serializers import AdminBookSerializer, AuthorSerializer, BookmarkSerializer, BookSerializer, CategorySerializer, FavoriteSerializer, NoteSerializer, ReadingProgressSerializer, UserLibrarySerializer
 
 class BookViewSet(viewsets.ModelViewSet):
     serializer_class = BookSerializer
@@ -81,6 +81,10 @@ class UserProgressViewSet(OwnedModelViewSet):
 class UserLibraryViewSet(OwnedModelViewSet):
     queryset = UserLibrary.objects.select_related("book", "book__author").prefetch_related("book__categories")
     serializer_class = UserLibrarySerializer
+
+class FavoriteViewSet(OwnedModelViewSet):
+    queryset = Favorite.objects.select_related("book", "book__author").prefetch_related("book__categories")
+    serializer_class = FavoriteSerializer
 
 class ReadingProgressViewSet(UserProgressViewSet):
     queryset = ReadingProgress.objects.select_related("book", "book__author").prefetch_related("book__categories")

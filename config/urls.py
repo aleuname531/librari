@@ -18,6 +18,7 @@ urlpatterns = [
     path("", lambda request: serve_frontend_file(request, "index.html"), name="frontend-index"),
     path("library.html", lambda request: serve_frontend_file(request, "library.html"), name="frontend-library"),
     path("reading.html", lambda request: serve_frontend_file(request, "reading.html"), name="frontend-reading"),
+    path("favorites.html", lambda request: serve_frontend_file(request, "favorites.html"), name="frontend-favorites"),
     re_path(r"^(?P<path>app\.js|account\.js|styles\.css)$", lambda request, path: serve(request, path, document_root=FRONTEND_ROOT)),
     path("admin/", admin.site.urls),
     path("api/auth/register/", include("accounts.urls")),

@@ -62,6 +62,15 @@ class UserLibrary(models.Model):
         ordering = ["-added_at"]
         constraints = [models.UniqueConstraint(fields=["user", "book"], name="unique_user_book")]
 
+class Favorite(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="favorites")
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="favorited_by")
+    added_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-added_at"]
+        constraints = [models.UniqueConstraint(fields=["user", "book"], name="unique_user_favorite")]
+
 class ReadingProgress(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reading_progress")
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="reader_progress")

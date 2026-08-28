@@ -60,3 +60,15 @@ Kopjo vlerën `access` dhe vendose në Postman:
   "refresh": "REFRESH_TOKENI_YT"
 }
 ```
+
+## 6. Shto një libër te të preferuarat
+
+`POST http://127.0.0.1:8000/api/favorites/`
+
+```json
+{
+  "book": 1
+}
+```
+
+Për t'i parë përdor `GET /api/favorites/`; për ta hequr një preferencë përdor `DELETE /api/favorites/ID/`.
