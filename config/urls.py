@@ -1,11 +1,22 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.http import FileResponse
+from django.urls import include, path, re_path
+from django.views.static import serve
+from pathlib import Path
 from rest_framework_simplejwt.views import TokenRefreshView
 from accounts.views import LoginView, LogoutView
 
+FRONTEND_ROOT = Path(settings.BASE_DIR) / "frontend"
+
+
+def frontend_index(request):
+    return FileResponse(open(FRONTEND_ROOT / "index.html", "rb"), content_type="text/html")
+
 urlpatterns = [
+    path("", frontend_index, name="frontend-index"),
+    re_path(r"^(?P<path>app\.js|styles\.css)$", lambda request, path: serve(request, path, document_root=FRONTEND_ROOT)),
     path("admin/", admin.site.urls),
     path("api/auth/register/", include("accounts.urls")),
     path("api/auth/token/", LoginView.as_view(), name="token_obtain_pair"),
