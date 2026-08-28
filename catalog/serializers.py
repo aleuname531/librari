@@ -9,11 +9,11 @@ def validate_upload(upload, allowed_types, allowed_extensions, max_size, field_n
     if not upload:
         return
     if upload.size > max_size:
-        raise serializers.ValidationError({field_name: "Il file è troppo grande."})
+        raise serializers.ValidationError({field_name: "Skedari është shumë i madh."})
     if getattr(upload, "content_type", None) not in allowed_types:
-        raise serializers.ValidationError({field_name: "Il tipo di file non è consentito."})
+        raise serializers.ValidationError({field_name: "Tipi i skedarit nuk lejohet."})
     if Path(upload.name).suffix.lower() not in allowed_extensions:
-        raise serializers.ValidationError({field_name: "L'estensione del file non è consentita."})
+        raise serializers.ValidationError({field_name: "Ekstensioni i skedarit nuk lejohet."})
     upload.seek(0)
     header = upload.read(12)
     upload.seek(0)
@@ -24,7 +24,7 @@ def validate_upload(upload, allowed_types, allowed_extensions, max_size, field_n
     else:
         valid_signature = header.startswith((b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2", b"OggS", b"RIFF")) or b"ftyp" in header[4:12]
     if not valid_signature:
-        raise serializers.ValidationError({field_name: "Il contenuto del file non corrisponde al tipo consentito."})
+        raise serializers.ValidationError({field_name: "Përmbajtja e skedarit nuk përputhet me tipin e lejuar."})
 
 class AuthorSerializer(serializers.ModelSerializer):
     class Meta:
@@ -50,11 +50,11 @@ class BookSerializer(serializers.ModelSerializer):
         audio_file = attrs.get("audio_file", getattr(self.instance, "audio_file", None))
 
         if book_format in (Book.Format.EBOOK, Book.Format.BOTH) and not ebook_file:
-            raise serializers.ValidationError({"ebook_file": "Il file e-book è obbligatorio per questo formato."})
+            raise serializers.ValidationError({"ebook_file": "Skedari ebook kërkohet për këtë format."})
         if book_format in (Book.Format.AUDIOBOOK, Book.Format.BOTH) and not audio_file:
-            raise serializers.ValidationError({"audio_file": "Il file audio è obbligatorio per questo formato."})
+            raise serializers.ValidationError({"audio_file": "Skedari audio kërkohet për këtë format."})
         if book_format in (Book.Format.AUDIOBOOK, Book.Format.BOTH) and not attrs.get("duration_minutes", getattr(self.instance, "duration_minutes", None)):
-            raise serializers.ValidationError({"duration_minutes": "La durata è obbligatoria per gli audiolibri."})
+            raise serializers.ValidationError({"duration_minutes": "Kohëzgjatja kërkohet për audiolibrat."})
         validate_upload(attrs.get("cover"), {"image/jpeg", "image/png", "image/webp"}, {".jpg", ".jpeg", ".png", ".webp"}, MAX_COVER_SIZE, "cover")
         validate_upload(attrs.get("ebook_file"), {"application/pdf", "application/epub+zip"}, {".pdf", ".epub"}, MAX_BOOK_FILE_SIZE, "ebook_file")
         validate_upload(attrs.get("audio_file"), {"audio/mpeg", "audio/mp4", "audio/ogg", "audio/wav"}, {".mp3", ".m4a", ".ogg", ".wav"}, MAX_BOOK_FILE_SIZE, "audio_file")
@@ -71,7 +71,7 @@ class AdminBookSerializer(BookSerializer):
 class PublishedBookSerializerMixin:
     def validate_book(self, book):
         if not book.is_published:
-            raise serializers.ValidationError("Questo libro non è ancora pubblicato.")
+            raise serializers.ValidationError("Ky libër nuk është publikuar ende.")
         return book
 
 
@@ -87,7 +87,7 @@ class UserLibrarySerializer(PublishedBookSerializerMixin, serializers.ModelSeria
         book = super().validate_book(book)
         user = self.context["request"].user
         if self.instance is None and UserLibrary.objects.filter(user=user, book=book).exists():
-            raise serializers.ValidationError("Questo libro è già nella tua biblioteca.")
+            raise serializers.ValidationError("Ky libër është tashmë në bibliotekën tënde.")
         return book
 
 class ReadingProgressSerializer(PublishedBookSerializerMixin, serializers.ModelSerializer):

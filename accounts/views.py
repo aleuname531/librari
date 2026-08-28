@@ -26,5 +26,5 @@ class LogoutView(generics.GenericAPIView):
             try:
                 RefreshToken(refresh_token).blacklist()
             except Exception:
-                return Response({"detail": "Il refresh token non è valido."}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({"detail": "Refresh token-i është i pavlefshëm."}, status=status.HTTP_400_BAD_REQUEST)
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -10,7 +10,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def validate_email(self, value):
         if User.objects.filter(email__iexact=value).exists():
-            raise serializers.ValidationError("Questa email è già registrata.")
+            raise serializers.ValidationError("Ky email është regjistruar më parë.")
         return value.lower()
 
     def create(self, validated_data):

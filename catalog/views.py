@@ -71,7 +71,7 @@ class UserProgressViewSet(OwnedModelViewSet):
                     self.perform_create(serializer)
             except IntegrityError:
                 return Response(
-                    {"detail": "Il progresso è stato modificato da un'altra richiesta."},
+                    {"detail": "Progresi u ndryshua nga një kërkesë tjetër."},
                     status=status.HTTP_409_CONFLICT,
                 )
             return Response(serializer.data, status=status.HTTP_201_CREATED)
